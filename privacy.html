@@ -57,6 +57,7 @@
   <li><strong>Precise location (Providers).</strong> While a Provider is available for work, their location is used to show nearby Service Requests. During an active job, the Provider's location is shared with the User to show the Provider's approximate progress and arrival time. Provider location sharing stops when the job ends.</li>
   <li><strong>Transaction and job records.</strong> Request, acceptance, arrival, completion and cancellation times, job status history, prices, amounts charged, refunds, and payouts.</li>
   <li><strong>Technical and security information.</strong> IP address and basic request information in our server logs, used for security, rate limiting, fraud prevention, and troubleshooting. We do not use advertising identifiers or cross-app tracking.</li>
+  <li><strong>Crash and diagnostic information.</strong> If the app, website, or our servers hit an error or crash, a report is sent to our error-reporting provider (Sentry) with technical details such as device model, operating system and app version, the screen or request that failed, and performance timings, linked to your account ID. Personal details such as your name, email, phone number, address, and exact location are removed before the report is sent.</li>
   <li><strong>Device storage.</strong> The app stores your sign-in session securely on your device (iOS Keychain or Android Keystore-backed storage) and a few app preferences. We do not use advertising cookies. Our website does not use advertising or analytics cookies.</li>
 </ul>
 
@@ -95,7 +96,8 @@
   <tr><td>Supabase</td><td>Account sign-in, database, and private file storage (including Provider documents)</td></tr>
   <tr><td>Stripe</td><td>Card payments, authorizations, refunds, disputes, and Provider payouts (Stripe Connect). Stripe's own privacy policy applies to information you give Stripe directly.</td></tr>
   <tr><td>Render</td><td>Hosting our servers</td></tr>
-  <tr><td>Map and address search provider (currently OpenStreetMap / Nominatim)</td><td>Turning addresses into map locations and back. The address text or map coordinates you search are sent to this provider.</td></tr>
+  <tr><td>MapTiler (map and address search provider)</td><td>Showing maps and turning addresses into map locations and back. The address text or map coordinates you search, and the map area you view, are sent to this provider. We may change map providers (for example, to Apple Maps) and will update this list.</td></tr>
+  <tr><td>Sentry</td><td>Crash and error reporting, so we can find and fix problems in the app, website, and servers. Reports contain technical details (device type, operating system, app version, what failed) and your account ID; we filter out names, email addresses, phone numbers, addresses, and exact locations before anything is sent.</td></tr>
   <tr><td>Email, text message, and push notification providers</td><td>Delivering account and Service messages</td></tr>
 </table>
 <p>These providers may use the information only to provide their services to us and must protect it.</p>
