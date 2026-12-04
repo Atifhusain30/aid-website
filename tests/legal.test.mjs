@@ -74,7 +74,8 @@ test('provider agreement: Texas law, independent contractor (40 TAC §815.134), 
   assert.match(pa, /<strong>80%<\/strong> of the amount actually charged/);
   assert.match(pa, /\$300,000<\/strong> per tow truck per incident/);
   assert.match(pa, /Texas Occupations Code Chapter 2308/);
-  assert.match(pa, /Texas Transportation Code Chapter 601/);
+  assert.match(pa, /Texas Transportation Code Chapter 601 \(\$30,000 per person and \$60,000 per accident/);
+  assert.doesNotMatch(pa, /then-current requirements shown in the app/);
   assert.match(pa, /laws of the State of Texas/);
   assert.match(pa, /Dallas County, Texas/);
   assert.match(pa, /Arbitration Opt-Out/);
