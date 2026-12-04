@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-const PAGES = ['terms.html', 'privacy.html', 'support.html', 'delete-account.html'];
+const PAGES = ['terms.html', 'privacy.html', 'support.html', 'delete-account.html', 'provider-agreement.html'];
 
 test('legal and help pages exist and are linked from the landing page footer', () => {
   const index = read('index.html');
@@ -64,4 +64,20 @@ test('support: 911 first, real contact details; delete page explains both ways a
   assert.match(del, /Delete my account permanently/);
   assert.match(del, /mailto:support@getaidapp\.com\?subject=/);
   assert.match(del, /What may be kept/);
+});
+
+test('provider agreement: Texas law, independent contractor (40 TAC §815.134), 80% share, insurance, towing, arbitration opt-out', () => {
+  const pa = read('provider-agreement.html');
+  for (let n = 1; n <= 25; n += 1) assert.match(pa, new RegExp(`<h2>${n}\\. `), `section ${n}`);
+  assert.match(pa, /Dynamic Management LLC, a Texas limited liability company/);
+  assert.match(pa, /40 Texas Administrative Code §815\.134/);
+  assert.match(pa, /<strong>80%<\/strong> of the amount actually charged/);
+  assert.match(pa, /\$300,000<\/strong> per tow truck per incident/);
+  assert.match(pa, /Texas Occupations Code Chapter 2308/);
+  assert.match(pa, /Texas Transportation Code Chapter 601/);
+  assert.match(pa, /laws of the State of Texas/);
+  assert.match(pa, /Dallas County, Texas/);
+  assert.match(pa, /Arbitration Opt-Out/);
+  assert.match(pa, /EVEN IF THE CLAIM ALLEGES OR IS CAUSED IN PART BY DYNAMIC'S OWN NEGLIGENCE/, 'Texas express-negligence rule, conspicuous');
+  assert.match(pa, /Effective Date: December 4, 2026/);
 });
